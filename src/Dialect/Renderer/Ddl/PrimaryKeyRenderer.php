@@ -26,7 +26,7 @@ class PrimaryKeyRenderer implements ComponentRenderer {
             $sql = sprintf('CONSTRAINT %s PRIMARY KEY', $this->dialect->quoteIdentifier($component->name));
         }
 
-        $sql .= Str::join(
+        $sql .= Str::joinNatural(
             array_map(fn(string $column) => $this->dialect->quoteIdentifier($column), $component->columns),
             ', ',
             ' (',

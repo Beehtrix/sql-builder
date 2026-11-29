@@ -54,7 +54,7 @@ class TableRenderer implements ComponentRenderer {
         foreach ($component->indexes as $index) {
             $indexes[] = $this->dialect->renderIndex($index);
         }
-        $sql .= Str::join($indexes, ' ', ' ');
+        $sql .= Str::joinNatural($indexes, ' ', ' ');
 
         return $sql;
     }

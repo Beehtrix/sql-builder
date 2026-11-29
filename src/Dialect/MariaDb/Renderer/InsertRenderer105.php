@@ -23,6 +23,6 @@ class InsertRenderer105 extends InsertRenderer {
             fn($expression) => $this->dialect->renderExpression($expression),
             $component->returning
         );
-        return Str::join($rendered, ', ', ' RETURNING ');
+        return Str::joinNatural($rendered, ', ', ' RETURNING ');
     }
 }

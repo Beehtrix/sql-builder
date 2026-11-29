@@ -60,7 +60,7 @@ class UpdateRenderer implements ComponentRenderer {
             fn($table) => $this->dialect->renderTableReference($table),
             $component->from
         );
-        return Str::join($rendered, ', ', ' FROM ');
+        return Str::joinNatural($rendered, ', ', ' FROM ');
     }
 
     protected function renderWhere(Update $component): string {
@@ -75,7 +75,7 @@ class UpdateRenderer implements ComponentRenderer {
             fn($order) => $this->dialect->renderOrder($order),
             $component->orderBy
         );
-        return Str::join($rendered, ', ', ' ORDER BY ');
+        return Str::joinNatural($rendered, ', ', ' ORDER BY ');
     }
 
     protected function renderReturning(Update $component): string {
@@ -83,6 +83,6 @@ class UpdateRenderer implements ComponentRenderer {
             fn($expression) => $this->dialect->renderExpression($expression),
             $component->returning
         );
-        return Str::join($rendered, ', ', ' RETURNING ');
+        return Str::joinNatural($rendered, ', ', ' RETURNING ');
     }
 }

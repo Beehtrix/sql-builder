@@ -27,7 +27,7 @@ class ForeignKeyRenderer implements ComponentRenderer {
             $sql = sprintf('CONSTRAINT %s FOREIGN KEY', $this->dialect->quoteIdentifier($component->name));
         }
 
-        $sql .= Str::join(
+        $sql .= Str::joinNatural(
             array_map(fn(string $column) => $this->dialect->quoteIdentifier($column), $component->columns),
             ', ',
             ' (',
@@ -35,7 +35,7 @@ class ForeignKeyRenderer implements ComponentRenderer {
         );
 
         if ($component->referenceTable !== '') {
-            $sql .= Str::join(
+            $sql .= Str::joinNatural(
                 array_map(fn(string $column) => $this->dialect->quoteIdentifier($column), $component->referenceColumns),
                 ', ',
                 sprintf(

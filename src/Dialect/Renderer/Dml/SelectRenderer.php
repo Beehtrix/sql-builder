@@ -66,7 +66,7 @@ class SelectRenderer implements ComponentRenderer {
         foreach ($component->joins as $join) {
             $rendered[] = $this->dialect->renderJoin($join);
         }
-        return Str::join($rendered, ' ', ' ');
+        return Str::joinNatural($rendered, ' ', ' ');
     }
 
     protected function renderWhere(Select $component): string {
@@ -81,7 +81,7 @@ class SelectRenderer implements ComponentRenderer {
         foreach ($component->groupBy as $expression) {
             $rendered[] = $this->dialect->renderExpression($expression);
         }
-        return Str::join($rendered, ', ', ' GROUP BY ');
+        return Str::joinNatural($rendered, ', ', ' GROUP BY ');
     }
 
     protected function renderHaving(Select $component): string {
@@ -96,7 +96,7 @@ class SelectRenderer implements ComponentRenderer {
         foreach ($component->orderBy as $order) {
             $rendered[] = $this->dialect->renderOrder($order);
         }
-        return Str::join($rendered, ', ', ' ORDER BY ');
+        return Str::joinNatural($rendered, ', ', ' ORDER BY ');
     }
 
     protected function renderLimitOffset(Select $component): string {

@@ -76,7 +76,7 @@ class ViewRenderer implements ComponentRenderer {
     }
 
     protected function renderColumnList(View $component): string {
-        return Str::join(
+        return Str::joinNatural(
             array_map(fn(string $column) => $this->dialect->quoteIdentifier($column), $component->columns),
             ', ',
             ' (',
