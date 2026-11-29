@@ -67,11 +67,11 @@ final class Select implements ExpressionInterface {
     public private(set) ?int $offset = null;
 
     public function __construct() {
-        $this->ctes    = new Vector(Cte::class);
-        $this->columns = new Vector(ExpressionInterface::class);
-        $this->joins   = new Vector(Join::class);
-        $this->groupBy = new Vector(ExpressionInterface::class);
-        $this->orderBy = new Vector(Order::class);
+        $this->ctes    = Vector::of(Cte::class);
+        $this->columns = Vector::of(ExpressionInterface::class);
+        $this->joins   = Vector::of(Join::class);
+        $this->groupBy = Vector::of(ExpressionInterface::class);
+        $this->orderBy = Vector::of(Order::class);
     }
 
     /** Create a new empty SELECT builder. */

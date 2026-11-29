@@ -70,9 +70,9 @@ class Table implements ExpressionInterface {
         ?Vector $indexes = null,
         ?Vector $constraints = null
     ) {
-        $this->columns     = $columns     ?? new Vector(Column::class);
-        $this->indexes     = $indexes     ?? new Vector(Index::class);
-        $this->constraints = $constraints ?? new Vector(ExpressionInterface::class);
+        $this->columns     = $columns     ?? Vector::of(Column::class);
+        $this->indexes     = $indexes     ?? Vector::of(Index::class);
+        $this->constraints = $constraints ?? Vector::of(ExpressionInterface::class);
     }
 
     /** Start a `CREATE TABLE` statement. */
