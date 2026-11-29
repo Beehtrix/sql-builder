@@ -12,7 +12,8 @@
   ],
   "require": {
     "php": "^8.4",
-    "rak200/collections": "0.*",
+    "ext-mbstring": "*",
+    "rak200/collections": "^0.7.0",
     "rak200/utils": "^1.0.0"
   },
   "repositories": [

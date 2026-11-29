@@ -42,7 +42,7 @@ final class Set implements ExpressionInterface {
     public private(set) ?int $offset = null;
 
     private function __construct() {
-        $this->orderBy = new Vector(Order::class);
+        $this->orderBy = Vector::of(Order::class);
     }
 
     /** Start a new set with the given query as the first operand. */
