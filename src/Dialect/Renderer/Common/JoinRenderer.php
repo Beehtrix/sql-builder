@@ -39,6 +39,6 @@ class JoinRenderer implements ComponentRenderer {
             $component->using
         );
 
-        return Str::join($rendered, ', ', "$sql USING (", ')');
+        return Str::joinNatural($rendered, ', ', "$sql USING (", ')');
     }
 }

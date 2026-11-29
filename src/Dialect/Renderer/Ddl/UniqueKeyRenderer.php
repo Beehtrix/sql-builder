@@ -29,7 +29,7 @@ class UniqueKeyRenderer implements ComponentRenderer {
 
         $sql .= $this->renderNullsDistinct($component);
 
-        $sql .= Str::join(
+        $sql .= Str::joinNatural(
             array_map(fn(string $column) => $this->dialect->quoteIdentifier($column), $component->columns),
             ', ',
             ' (',

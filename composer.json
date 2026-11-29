@@ -13,8 +13,8 @@
   "require": {
     "php": "^8.4",
     "ext-mbstring": "*",
-    "rak200/collections": "^0.7.0",
-    "rak200/utils": "^1.0.0"
+    "rak200/collections": "^0.8.0",
+    "rak200/utils": "^4.4.0"
   },
   "repositories": [
     {

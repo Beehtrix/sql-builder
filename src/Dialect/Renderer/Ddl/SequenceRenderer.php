@@ -103,7 +103,7 @@ class SequenceRenderer implements ComponentRenderer {
             $parts[] = $component->cycle ? 'CYCLE' : 'NO CYCLE';
         }
 
-        return Str::join($parts, ' ', ' ');
+        return Str::joinNatural($parts, ' ', ' ');
     }
 
     protected function renderRestart(Sequence $component): string {

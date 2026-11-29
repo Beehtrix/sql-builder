@@ -41,7 +41,7 @@ class DeleteRenderer implements ComponentRenderer {
             fn($table) => $this->dialect->renderTableReference($table),
             $component->using
         );
-        return Str::join($rendered, ', ', ' USING ');
+        return Str::joinNatural($rendered, ', ', ' USING ');
     }
 
     protected function renderWhere(Delete $component): string {
@@ -56,7 +56,7 @@ class DeleteRenderer implements ComponentRenderer {
             fn($order) => $this->dialect->renderOrder($order),
             $component->orderBy
         );
-        return Str::join($rendered, ', ', ' ORDER BY ');
+        return Str::joinNatural($rendered, ', ', ' ORDER BY ');
     }
 
     protected function renderReturning(Delete $component): string {
@@ -64,6 +64,6 @@ class DeleteRenderer implements ComponentRenderer {
             fn($expression) => $this->dialect->renderExpression($expression),
             $component->returning
         );
-        return Str::join($rendered, ', ', ' RETURNING ');
+        return Str::joinNatural($rendered, ', ', ' RETURNING ');
     }
 }
