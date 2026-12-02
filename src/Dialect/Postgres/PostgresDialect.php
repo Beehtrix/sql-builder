@@ -35,12 +35,24 @@ use Stringable;
  */
 class PostgresDialect extends DefaultDialect
 {
-    /** Quote an identifier in double quotes, each part of a qualified name on its own. */
+    /**
+     * Quote an identifier in double quotes, each part of a qualified name on its own.
+     *
+     * A double quote inside a part is escaped by doubling it. `*` (alone or as a
+     * trailing qualifier) passes through unquoted.
+     */
     public function quoteIdentifier(string $identifier): string
     {
-        $quoted = '"' . str_replace('.', '"."', $identifier) . '"';
+        return implode('.', array_map(
+            static function (string $part): string {
+                if ($part === '*') {
+                    return '*';
+                }
 
-        return str_replace(['"*"', '""'], ['*', '"'], $quoted);
+                return '"' . str_replace('"', '""', $part) . '"';
+            },
+            explode('.', $identifier),
+        ));
     }
 
     /** Quote a value, escaping only the single quote, as a standard Postgres string does. */

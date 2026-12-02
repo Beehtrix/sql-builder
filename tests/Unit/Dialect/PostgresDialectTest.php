@@ -61,6 +61,19 @@ final class PostgresDialectTest extends TestCase
         $this->assertSame('"name"', $dialect->quoteIdentifier('name'));
         $this->assertSame('"users"."id"', $dialect->quoteIdentifier('users.id'));
         $this->assertSame('*', $dialect->quoteIdentifier('*'));
+        $this->assertSame('"u".*', $dialect->quoteIdentifier('u.*'));
+    }
+
+    public function testQuoteIdentifierEscapesDoubleQuotesByDoubling(): void
+    {
+        $dialect = new PostgresDialect();
+
+        // A single double quote inside the name must be doubled, not left bare.
+        $this->assertSame('"a""b"', $dialect->quoteIdentifier('a"b'));
+        // An already-doubled escape must stay escaped (four quotes), not collapse.
+        $this->assertSame('"a""""b"', $dialect->quoteIdentifier('a""b'));
+        // Qualified names escape each part independently.
+        $this->assertSame('"a""b"."c""d"', $dialect->quoteIdentifier('a"b.c"d'));
     }
 
     public function testValueOnlyEscapesSingleQuote(): void

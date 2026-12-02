@@ -136,12 +136,24 @@ class DefaultDialect extends Dialect
     protected ?ForeignKeyRenderer $foreignKeyRenderer = null;
     protected ?CheckRenderer $checkRenderer = null;
 
-    /** Quote an identifier in backticks, each part of a qualified name on its own. */
+    /**
+     * Quote an identifier in backticks, each part of a qualified name on its own.
+     *
+     * A backtick inside a part is escaped by doubling it. `*` (alone or as a
+     * trailing qualifier) passes through unquoted.
+     */
     public function quoteIdentifier(string $identifier): string
     {
-        $quoted = '`' . str_replace('.', '`.`', $identifier) . '`';
+        return implode('.', array_map(
+            static function (string $part): string {
+                if ($part === '*') {
+                    return '*';
+                }
 
-        return str_replace(['`*`', '``'], ['*', '`'], $quoted);
+                return '`' . str_replace('`', '``', $part) . '`';
+            },
+            explode('.', $identifier),
+        ));
     }
 
     /** Quote a value, escaping backslashes as well as single quotes. */

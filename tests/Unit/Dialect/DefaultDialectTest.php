@@ -134,6 +134,19 @@ final class DefaultDialectTest extends TestCase
         $this->assertSame('`name`', Dialect::default()->quoteIdentifier('name'));
         $this->assertSame('`users`.`id`', Dialect::default()->quoteIdentifier('users.id'));
         $this->assertSame('*', Dialect::default()->quoteIdentifier('*'));
+        $this->assertSame('`u`.*', Dialect::default()->quoteIdentifier('u.*'));
+    }
+
+    public function testQuoteIdentifierEscapesBackticksByDoubling(): void
+    {
+        $dialect = Dialect::default();
+
+        // A single backtick inside the name must be doubled, not left bare.
+        $this->assertSame('`a``b`', $dialect->quoteIdentifier('a`b'));
+        // An already-doubled escape must stay escaped (four backticks), not collapse.
+        $this->assertSame('`a````b`', $dialect->quoteIdentifier('a``b'));
+        // Qualified names escape each part independently.
+        $this->assertSame('`a``b`.`c``d`', $dialect->quoteIdentifier('a`b.c`d'));
     }
 
     public function testQuoteValueEscapesBackslashesAndQuotes(): void

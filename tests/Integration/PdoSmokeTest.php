@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Rak200\SqlBuilder\Tests\Integration;
 
 use PDO;
+use PDOException;
 use PDOStatement;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
@@ -212,6 +213,48 @@ final class PdoSmokeTest extends TestCase
         $stmt->execute([5, 'eve', 'e@example.com', 1]);
 
         $this->assertSame('eve', $this->query('SELECT `name` FROM `users` WHERE `id` = 5')->fetchColumn());
+    }
+
+    /**
+     * A string operand still becomes a column reference (see #22 item 1), but
+     * identifier quoting must escape the quote character so a UNION payload
+     * cannot break out of the identifier and read another table (#27).
+     */
+    public function testQuoteIdentifierEscapesInjectionThroughPrepare(): void
+    {
+        $this->pdo->exec(
+            'CREATE TABLE `lab_users` (`id` INTEGER PRIMARY KEY, `email` TEXT)'
+        );
+        $this->pdo->exec(
+            'CREATE TABLE `lab_secrets` (`id` INTEGER, `secret` TEXT)'
+        );
+        $this->pdo->exec(
+            "INSERT INTO `lab_users` (`email`) VALUES ('ana@example.test'), ('bia@example.test')"
+        );
+        $this->pdo->exec(
+            "INSERT INTO `lab_secrets` VALUES (1, 'hunter2')"
+        );
+
+        $input = 'email` AND 1=0) UNION SELECT id, secret FROM lab_secrets WHERE (`secret` = `secret';
+        $prepared = Select::create()
+            ->select('id', 'email')
+            ->from('lab_users')
+            ->where(Expr::binary('email', Binary::Eq, $input))
+            ->prepare(new DefaultDialect())
+        ;
+
+        // Escaping doubles the embedded backticks; the UNION text stays inside one identifier.
+        $this->assertSame(
+            'SELECT `id`, `email` FROM `lab_users` WHERE (`email` = `email`` AND 1=0) UNION SELECT id, secret FROM lab_secrets WHERE (``secret`` = ``secret`)',
+            $prepared->sql,
+        );
+        $this->assertSame([], $prepared->parameters);
+
+        // Before the fix this prepared and returned ['hunter2']. After escaping,
+        // SQLite rejects the statement: the payload is one unknown column name.
+        $this->expectException(PDOException::class);
+        $this->expectExceptionMessage('no such column');
+        $this->pdo->prepare($prepared->sql);
     }
 
     public function testInsertOnConflictDoUpdateExecutes(): void
